@@ -50,6 +50,14 @@ export default function SplashPage({ onNavigate }) {
             <span className="btn-arrow" aria-hidden="true" />
           </button>
         </div>
+
+        <button
+          type="button"
+          className="btn btn-secondary splash-pyq"
+          onClick={() => onNavigate('#/pan-y-queso')}
+        >
+          Pan y queso
+        </button>
       </div>
     </div>
   )

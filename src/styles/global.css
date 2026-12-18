@@ -7182,3 +7182,438 @@ body.crt-on #root {
   color: var(--semantic-error);
   border-color: var(--semantic-error);
 }
+
+/* ============================================
+   PAN Y QUESO (standalone page + match modal)
+   ============================================ */
+
+/* Team builder: small toolbar above the team panels (Pan y queso button). */
+.team-builder-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-3);
+}
+
+.splash-pyq {
+  width: 100%;
+}
+
+.pyq-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--surface-0);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+  box-shadow: inset 0 0 0 4px var(--surface-0);
+}
+
+.pyq-add {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: 0;
+}
+
+.pyq-add input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pyq-add .btn {
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.pyq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pyq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 34px;
+  max-width: 100%;
+  padding: 2px 2px 2px var(--space-2);
+  background-color: var(--surface-2);
+  border: 1px solid var(--surface-5);
+  font-family: var(--font-display);
+  font-size: var(--type-base);
+  color: var(--text-primary);
+}
+
+.pyq-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyq-chip-remove {
+  display: inline-flex;
+  padding: var(--space-1);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.pyq-chip--add {
+  padding: 2px var(--space-3) 2px var(--space-2);
+  background-color: transparent;
+  border-style: dotted;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-in-out), color var(--duration-fast) var(--ease-in-out);
+}
+
+.pyq-chip--add:hover {
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+}
+
+.pyq-roster-label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-sm);
+  color: var(--text-secondary);
+}
+
+.pyq-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Captain slots */
+.pyq-captains {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.pyq-captain-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-2);
+  background-color: var(--surface-1);
+  border: 1px dashed var(--surface-5);
+  font-family: var(--font-display);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.pyq-captain-slot--filled {
+  border-style: solid;
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pyq-captain-slot-label {
+  font-size: var(--type-xs);
+  color: var(--text-secondary);
+}
+
+.pyq-captain-slot-name {
+  max-width: 100%;
+  font-size: var(--type-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tappable player grid (captains + picks) */
+.pyq-player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 560px) {
+  .pyq-player-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pyq-player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--surface-1);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border: 1px solid var(--surface-5);
+  font-family: var(--font-display);
+  font-size: var(--type-base);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-in-out), background-color var(--duration-fast) var(--ease-in-out);
+}
+
+.pyq-player:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.pyq-player:active:not(:disabled) {
+  background-color: var(--surface-3);
+}
+
+.pyq-player:focus-visible,
+.pyq-captain-slot:focus-visible,
+.pyq-chip--add:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.pyq-player--selected {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pyq-player:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pyq-player-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyq-flag {
+  flex-shrink: 0;
+}
+
+.pyq-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pyq-actions .btn-full {
+  align-self: stretch;
+}
+
+.pyq-actions-row,
+.pyq-actions--row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* Whose turn it is */
+.pyq-turn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: rgba(30, 255, 180, 0.05);
+  background-image: radial-gradient(circle, rgba(30, 255, 180, 0.18) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border: 1px solid var(--color-primary);
+}
+
+.pyq-turn-text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-lg);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyq-turn-text strong {
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+/* Teams board */
+.pyq-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.pyq-team {
+  min-width: 0;
+  padding: var(--space-3);
+  background-color: var(--surface-1);
+  border: 1px solid var(--surface-5);
+  transition: border-color var(--duration-normal) var(--ease-in-out);
+}
+
+.pyq-team--turn {
+  border-color: var(--color-primary);
+}
+
+.pyq-team-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.pyq-team-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-md);
+  font-weight: 400;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyq-team-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pyq-team-player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  font-size: var(--type-base);
+  color: var(--text-primary);
+  animation: pyq-pop var(--duration-normal) var(--ease-out-back);
+}
+
+.pyq-team-player-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyq-captain-tag {
+  font-size: var(--type-2xs);
+}
+
+@keyframes pyq-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* The pan y queso walk-off */
+.pyq-walk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.pyq-walk-word {
+  min-height: calc(var(--type-4xl) * 1.2);
+  font-size: var(--type-4xl);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-primary);
+}
+
+.pyq-walk-word-text {
+  display: inline-block;
+  animation: pyq-pop var(--duration-fast) var(--ease-out-back);
+}
+
+.pyq-walk-track {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.pyq-walk-cell {
+  flex: 1 1 0;
+  max-width: 36px;
+  aspect-ratio: 1;
+  background-color: var(--surface-2);
+  border: 1px solid var(--surface-5);
+}
+
+.pyq-walk-cell--blanco {
+  background-color: var(--team-white);
+  border-color: var(--team-white);
+}
+
+.pyq-walk-cell--oscuro {
+  background-color: var(--team-dark);
+  border-color: var(--gray-400);
+}
+
+.pyq-walk-cell--stomp {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  animation: btn-arrow-blink 0.6s steps(1) 3;
+}
+
+.pyq-walk-names {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.pyq-walk-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--type-base);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyq-walk-name--winner {
+  color: var(--color-primary);
+}
+
+.pyq-walk-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.pyq-walk-result-text {
+  margin: 0;
+  text-align: center;
+  font-size: var(--type-2xl);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyq-team-player,
+  .pyq-walk-word-text,
+  .pyq-walk-cell--stomp {
+    animation: none;
+  }
+}

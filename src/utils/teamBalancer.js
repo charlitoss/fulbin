@@ -273,6 +273,44 @@ export function generateBalancedTeams(players, registrations, playersPerTeam) {
 }
 
 /**
+ * Turn teams picked by hand (e.g. pan y queso) into field assignments.
+ * Keeps each team exactly as picked; only roles and field spots are worked out,
+ * the same way the automatic builder does (preferred position first).
+ * @param {{blanco: Array, oscuro: Array}} teams - player objects per team, in pick order
+ * @param {number} playersPerTeam
+ * @returns {Array} Array of player assignments
+ */
+export function assignmentsFromTeams(teams, playersPerTeam) {
+  const assignments = []
+  for (const team of ['blanco', 'oscuro']) {
+    const built = { players: [] }
+    // Goalkeepers by preference first so they get the arquero spot.
+    const ordered = [...teams[team]].sort((a, b) =>
+      (getPreferredRole(a) === 'arquero' ? 0 : 1) - (getPreferredRole(b) === 'arquero' ? 0 : 1)
+    )
+    for (const player of ordered) {
+      const role = determineRole(built, getPreferredRole(player), playersPerTeam)
+      built.players.push({ player, playerId: player._id || player.id, role })
+    }
+    const totals = countByRole(built.players)
+    const counts = {}
+    for (const p of built.players) {
+      const index = counts[p.role] || 0
+      counts[p.role] = index + 1
+      const position = getDefaultPosition(p.role, team, index, totals[p.role])
+      assignments.push({
+        jugadorId: p.playerId,
+        equipo: team,
+        rol: p.role,
+        coordenadaX: position.x,
+        coordenadaY: position.y,
+      })
+    }
+  }
+  return assignments
+}
+
+/**
  * Determine the best role for a player based on team needs
  */
 function determineRole(team, preferredRole, playersPerTeam) {
