@@ -11,6 +11,7 @@ import AdminPage from './components/landing/AdminPage'
 import GroupsPage from './components/landing/GroupsPage'
 import JoinGroupPage from './components/landing/JoinGroupPage'
 import PublicGroupPage from './components/landing/PublicGroupPage'
+import PanYQuesoPage from './components/landing/PanYQuesoPage'
 import MatchPage from './components/match/MatchPage'
 import AuthControls from './components/ui/AuthControls'
 import { authEnabled, useAuthSession } from './auth/useAuthSession'
@@ -27,6 +28,7 @@ const NAV_LINKS = [
   { label: 'Partidos', route: '#/mis-partidos' },
   { label: 'Jugadores', route: '#/mis-jugadores' },
   { label: 'Torneos', route: '#/tabla' },
+  { label: 'Pan y queso', route: '#/pan-y-queso' },
 ]
 
 // Component to handle short code redirect
@@ -157,6 +159,10 @@ function App() {
       return <AdminPage onNavigate={navigate} />
     }
 
+    if (route === '#/pan-y-queso') {
+      return <PanYQuesoPage />
+    }
+
     if (route === '#/grupos') {
       return <GroupsPage onNavigate={navigate} />
     }
@@ -205,7 +211,7 @@ function App() {
   // Anonymous users keep the simple "← Volver" back button on sub-pages;
   // signed-in users navigate via the always-visible top nav instead.
   let back = null
-  if (!isLoggedIn && ['#/nuevo', '#/mis-partidos', '#/mis-jugadores', '#/tabla'].includes(route)) {
+  if (!isLoggedIn && ['#/nuevo', '#/mis-partidos', '#/mis-jugadores', '#/tabla', '#/pan-y-queso'].includes(route)) {
     back = { label: '← Volver', target: '#/' }
   }
   const showBack = !!back
