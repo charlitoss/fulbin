@@ -4,8 +4,9 @@
 import type { Page } from "@playwright/test";
 
 export const splash = {
-  // Label changed from "Nuevo Partido" in eb26eef (UX polish).
-  cta: (page: Page) => page.getByRole("button", { name: /Crear partido/i }),
+  // Label changed from "Nuevo Partido" in eb26eef (UX polish), then to
+  // "Armar partido" when the home got its three main actions.
+  cta: (page: Page) => page.getByRole("button", { name: /Armar partido/i }),
 };
 
 export const createForm = {

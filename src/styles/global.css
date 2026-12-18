@@ -5413,6 +5413,93 @@ body.crt-on #root {
   flex: 1 1 auto;
 }
 
+/* Home: the three main actions, stacked full width. */
+.splash-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-1);
+}
+
+.splash-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 56px;
+  padding: 6px var(--space-4) 8px var(--space-3);
+  background-color: var(--surface-0);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border: 1px solid var(--gray-500);
+  box-shadow: 0 5px 0 0 var(--gray-600);
+  font-family: var(--font-display);
+  font-size: var(--type-lg);
+  font-weight: 400;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-in-out);
+}
+
+.splash-action:hover {
+  background-color: var(--surface-2);
+}
+
+.splash-action:active {
+  background-color: var(--surface-3);
+}
+
+.splash-action:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.splash-action--primary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 5px 0 0 var(--color-primary);
+}
+
+.splash-action--primary:hover {
+  background-color: var(--acid-yellow-ultra);
+}
+
+.splash-action--primary:active {
+  background-color: var(--acid-yellow-dim);
+}
+
+.splash-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.splash-action-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Only the main action's arrow blinks in mint; the others stay quiet and grey. */
+.splash-action .btn-arrow {
+  background-color: var(--gray-400);
+  animation: none;
+}
+
+.splash-action--primary .btn-arrow {
+  background-color: var(--color-primary);
+  animation: btn-arrow-blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-action--primary .btn-arrow {
+    animation: none;
+  }
+}
+
 .splash-cta {
   align-self: stretch;
   justify-content: center;
@@ -7192,10 +7279,6 @@ body.crt-on #root {
   display: flex;
   justify-content: flex-end;
   margin-bottom: var(--space-3);
-}
-
-.splash-pyq {
-  width: 100%;
 }
 
 .pyq-card {

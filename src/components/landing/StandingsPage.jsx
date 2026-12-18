@@ -11,7 +11,7 @@ import { appBaseUrl } from '../../utils/share'
 // Individual standings across the admin's finished matches: teams change
 // every match, so points follow players (win 3, draw 1, loss 0). Results are
 // scoped to the active tournament; manage seasons via the Torneos modal.
-function StandingsPage({ onNavigate }) {
+function StandingsPage({ onNavigate, newTorneo = false }) {
   const { user, isLoading, signIn } = useAuthSession()
   const tournaments = useQuery(api.tournaments.mine, user ? {} : 'skip')
   const groups = useQuery(api.groups.myGroups, user ? {} : 'skip')
@@ -19,7 +19,7 @@ function StandingsPage({ onNavigate }) {
 
   // null = "Todos"; a string = a tournament id; undefined = not yet defaulted.
   const [selected, setSelected] = useState(undefined)
-  const [showManage, setShowManage] = useState(false)
+  const [showManage, setShowManage] = useState(newTorneo)
 
   // Default the view to the active tournament once tournaments load.
   useEffect(() => {
@@ -52,8 +52,8 @@ function StandingsPage({ onNavigate }) {
     return (
       <div className="my-matches-page">
         <div className="my-matches-empty">
-          <h2>Tabla de posiciones</h2>
-          <p>Iniciá sesión para ver la tabla de tu grupo.</p>
+          <h2>{newTorneo ? 'Armar torneo' : 'Tabla de posiciones'}</h2>
+          <p>{newTorneo ? 'Iniciá sesión para armar un torneo con tu grupo.' : 'Iniciá sesión para ver la tabla de tu grupo.'}</p>
           {authEnabled && (
             <button type="button" className="btn btn-primary" onClick={() => signIn()}>
               Iniciar sesión
@@ -119,6 +119,7 @@ function StandingsPage({ onNavigate }) {
         tournaments={tournaments ?? []}
         selectedId={selected ?? null}
         onSelect={setSelected}
+        startCreating={newTorneo}
       />
 
       {loading ? (

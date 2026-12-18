@@ -148,7 +148,12 @@ function App() {
     }
 
     if (route === '#/tabla') {
-      return <StandingsPage onNavigate={navigate} />
+      return <StandingsPage key="tabla" onNavigate={navigate} />
+    }
+
+    // Home's "Armar torneo": the torneos page with the new-torneo form open.
+    if (route === '#/torneo/nuevo') {
+      return <StandingsPage key="torneo-nuevo" onNavigate={navigate} newTorneo />
     }
 
     if (route === '#/mi-perfil') {
@@ -211,7 +216,7 @@ function App() {
   // Anonymous users keep the simple "← Volver" back button on sub-pages;
   // signed-in users navigate via the always-visible top nav instead.
   let back = null
-  if (!isLoggedIn && ['#/nuevo', '#/mis-partidos', '#/mis-jugadores', '#/tabla', '#/pan-y-queso'].includes(route)) {
+  if (!isLoggedIn && ['#/nuevo', '#/mis-partidos', '#/mis-jugadores', '#/tabla', '#/pan-y-queso', '#/torneo/nuevo'].includes(route)) {
     back = { label: '← Volver', target: '#/' }
   }
   const showBack = !!back
