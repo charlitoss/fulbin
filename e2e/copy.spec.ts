@@ -4,18 +4,13 @@ import { advanceToStep, seedRegistrations } from "./helpers/convex";
 
 // Copy polish (#44): voseo, acentos, sin signos de apertura, sentence case.
 test.describe("copy: voseo y acentos", () => {
-  test("splash: headline y pasos en voseo, footer dice GitHub", async ({ page }) => {
+  test("splash: headline en voseo, tres acciones, footer dice GitHub", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".splash-headline")).toContainText("Organizá el fulbito");
     await expect(page.locator(".splash-headline")).toContainText("con amigos");
 
-    const labels = page.locator(".splash-howto-label");
-    await expect(labels).toHaveText([
-      "Creá tu partido",
-      "Invitá a tus amigos",
-      "Armá los equipos",
-      "Anotá los goles",
-    ]);
+    const labels = page.locator(".splash-action-label");
+    await expect(labels).toHaveText(["Armar partido", "Pan y queso", "Armar torneo"]);
 
     const gh = page.getByRole("link", { name: "GitHub", exact: true });
     await expect(gh).toBeVisible();

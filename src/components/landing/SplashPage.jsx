@@ -1,8 +1,11 @@
-const STEPS = [
-  'Creá tu partido',
-  'Invitá a tus amigos',
-  'Armá los equipos',
-  'Anotá los goles',
+import { Trophy } from 'lucide-react'
+
+// The three things people come to fulbin for. The first one is the main
+// action (mint); the other two sit right under it with the same weight.
+const ACTIONS = [
+  { label: 'Armar partido', route: '#/nuevo', icon: <img src="/soccer-ball.svg" alt="" width="24" height="24" /> },
+  { label: 'Pan y queso', route: '#/pan-y-queso', icon: <img src="/icons/teamflag-light.svg" alt="" width="28" height="28" /> },
+  { label: 'Armar torneo', route: '#/torneo/nuevo', icon: <Trophy size={22} aria-hidden="true" /> },
 ]
 
 export default function SplashPage({ onNavigate }) {
@@ -32,32 +35,21 @@ export default function SplashPage({ onNavigate }) {
             <span>con amigos</span>
           </h1>
 
-          <ol className="splash-howto">
-            {STEPS.map((step, index) => (
-              <li key={index} className="splash-howto-item">
-                <span className="count-chip">{index + 1}</span>
-                <span className="splash-howto-label">{step}</span>
-              </li>
+          <nav className="splash-actions" aria-label="Acciones principales">
+            {ACTIONS.map((action, index) => (
+              <button
+                key={action.route}
+                type="button"
+                className={`splash-action${index === 0 ? ' splash-action--primary' : ''}`}
+                onClick={() => onNavigate(action.route)}
+              >
+                <span className="splash-action-icon">{action.icon}</span>
+                <span className="splash-action-label">{action.label}</span>
+                <span className="btn-arrow" aria-hidden="true" />
+              </button>
             ))}
-          </ol>
-
-          <button
-            type="button"
-            className="btn-add-player splash-cta"
-            onClick={() => onNavigate('#/nuevo')}
-          >
-            <span>Crear partido</span>
-            <span className="btn-arrow" aria-hidden="true" />
-          </button>
+          </nav>
         </div>
-
-        <button
-          type="button"
-          className="btn btn-secondary splash-pyq"
-          onClick={() => onNavigate('#/pan-y-queso')}
-        >
-          Pan y queso
-        </button>
       </div>
     </div>
   )

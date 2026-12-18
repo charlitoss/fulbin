@@ -6,7 +6,7 @@ import Modal from '../ui/Modal'
 
 // Manage tournaments (seasons): view, create, finalize (crown champion),
 // reopen, rename, delete. A season is either active or finalized.
-function TournamentsModal({ isOpen, onClose, tournaments, selectedId, onSelect }) {
+function TournamentsModal({ isOpen, onClose, tournaments, selectedId, onSelect, startCreating = false }) {
   const create = useMutation(api.tournaments.create)
   const finalize = useMutation(api.tournaments.finalize)
   const reopen = useMutation(api.tournaments.reopen)
@@ -21,6 +21,11 @@ function TournamentsModal({ isOpen, onClose, tournaments, selectedId, onSelect }
   const [busy, setBusy] = useState(false)
 
   // Drop any transient prompts when the modal is dismissed.
+  // Opened from the home's "Armar torneo": go straight to the new-torneo form.
+  useEffect(() => {
+    if (isOpen && startCreating) setCreating(true)
+  }, [isOpen, startCreating])
+
   useEffect(() => {
     if (!isOpen) {
       setCreating(false)

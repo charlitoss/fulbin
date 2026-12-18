@@ -15,6 +15,16 @@ test.describe("pan y queso", () => {
     await expect(page).toHaveURL(/#\/pan-y-queso$/);
   });
 
+  test("splash: armar partido y armar torneo llevan a su pantalla", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Armar partido" }).click();
+    await expect(page).toHaveURL(/#\/nuevo$/);
+
+    await page.goto("/");
+    await page.getByRole("button", { name: "Armar torneo" }).click();
+    await expect(page).toHaveURL(/#\/torneo\/nuevo$/);
+  });
+
   test("picks two full teams by turns", async ({ page }) => {
     const input = page.getByLabel("Nombre del jugador");
     for (const name of ["Juan", "Pedro", "Tito", "Lucas", "Nico", "Sofi"]) {
